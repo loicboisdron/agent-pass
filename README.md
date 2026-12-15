@@ -5,7 +5,7 @@
 Agent Pass is a concept for a UK banking-app feature. It lets customers connect a verified AI shopping agent and give it a spending allowance that the **bank** enforces, not the agent. This repository holds a clickable prototype of the experience, built to demo the idea and test it with users.
 
 👉 **Live prototype:** https://loicboisdron.github.io/agent-pass/
-📑 **Pitch deck:** [Agent Pass – Capstone (PDF)](agent-pass-deck.pdf)
+<br> 📑 **Pitch deck:** [Agent Pass – Capstone (PDF)](agent-pass-deck.pdf)
 > Concept prototype only. It isn't a real banking product: no payments, accounts or agents are connected, and all names, amounts and orders are illustrative.
 
 ---
