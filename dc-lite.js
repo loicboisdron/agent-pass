@@ -123,20 +123,28 @@
     return el;
   }
 
-  function mount() {
-    var tpl = document.getElementById('dc-template');
+  var current = null;
+  function show(name) {
+    var screens = window.DC_SCREENS || {};
+    if (!screens[name]) name = window.DC_START;
+    var tpl = document.getElementById('tpl-' + name);
     var root = document.getElementById('dc-root');
-    var Component = window.Component;
-    var inst = Component ? new Component({}) : new DCLogic({});
+    if (current && current.componentWillUnmount) { try { current.componentWillUnmount(); } catch (e) {} }
+    root.setAttribute('data-screen', name);
+    document.title = tpl.getAttribute('data-title') || document.title;
+    var Component = screens[name];
+    var inst = new Component({});
     if (!inst.renderVals) inst.renderVals = function () { return {}; };
+    current = inst;
     var mounted = false;
     function render() {
+      if (current !== inst) return;
       var active = document.activeElement, focusPath = null, sel = null, scrolls = [];
-      if (active && root.contains(active)) {
+      if (mounted && active && root.contains(active)) {
         focusPath = pathOf(root, active);
         try { sel = [active.selectionStart, active.selectionEnd]; } catch (e) {}
       }
-      Array.prototype.forEach.call(root.querySelectorAll('*'), function (n) { if (n.scrollTop || n.scrollLeft) scrolls.push([pathOf(root, n), n.scrollTop, n.scrollLeft]); });
+      if (mounted) Array.prototype.forEach.call(root.querySelectorAll('*'), function (n) { if (n.scrollTop || n.scrollLeft) scrolls.push([pathOf(root, n), n.scrollTop, n.scrollLeft]); });
       var vals = inst.renderVals() || {};
       var frag = document.createDocumentFragment(), refs = [];
       renderChildren(tpl.content, frag, vals, refs);
@@ -152,6 +160,14 @@
     }
     inst.__render = render;
     render();
+  }
+  function route() {
+    var m = (location.hash || '').match(/^#\/?([A-Za-z0-9_-]*)/);
+    show((m && m[1]) || window.DC_START);
+  }
+  function mount() {
+    window.addEventListener('hashchange', route);
+    route();
     fit();
   }
 

@@ -4,16 +4,606 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Agent Pass – landing</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&amp;family=Fraunces:ital,wght@0,400..900;1,400..900&amp;display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&amp;family=Fraunces:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="site.css">
 <style>
 body{margin:0}
-a{color:#14213D;text-decoration:none}a:hover{opacity:.92}
+#dc-root[data-screen="BasketActive"] a{color:#14213D;text-decoration:none}
+#dc-root[data-screen="BasketActive"] a:hover{opacity:.9}
+body{margin:0}
+#dc-root[data-screen="CheckRules"] a{color:#14213D;text-decoration:none}
+#dc-root[data-screen="CheckRules"] a:hover{opacity:.9}
+body{margin:0}
+#dc-root[data-screen="ChooseAgent"] a{color:#14213D;text-decoration:none}
+#dc-root[data-screen="ChooseAgent"] a:hover{opacity:.9}
+#dc-root[data-screen="ChooseAgent"] input::placeholder{color:#666C7E}
+body{margin:0}
+#dc-root[data-screen="DividerControl"] a{color:#FBF8F1;text-decoration:none}
+#dc-root[data-screen="DividerControl"] a:hover{opacity:.95}
+body{margin:0}
+#dc-root[data-screen="DividerJobs"] a{color:#FBF8F1;text-decoration:none}
+#dc-root[data-screen="DividerJobs"] a:hover{opacity:.95}
+body{margin:0}
+#dc-root[data-screen="DividerSetup"] a{color:#FBF8F1;text-decoration:none}
+#dc-root[data-screen="DividerSetup"] a:hover{opacity:.95}
+body{margin:0}
+#dc-root[data-screen="GiveJob"] a{color:#14213D;text-decoration:none}
+#dc-root[data-screen="GiveJob"] a:hover{opacity:.9}
+#dc-root[data-screen="GiveJob"] input{accent-color:#14213D}
+body{margin:0}
+#dc-root[data-screen="GiveJobUsuals"] a{color:#14213D;text-decoration:none}
+#dc-root[data-screen="GiveJobUsuals"] a:hover{opacity:.9}
+#dc-root[data-screen="GiveJobUsuals"] input{accent-color:#14213D}
+body{margin:0}
+#dc-root[data-screen="Landing"] a{color:#14213D;text-decoration:none}
+#dc-root[data-screen="Landing"] a:hover{opacity:.92}
+body{margin:0}
+#dc-root[data-screen="Main"] a{color:#14213D;text-decoration:none}
+#dc-root[data-screen="Main"] a:hover{opacity:.9}
+body{margin:0}
+#dc-root[data-screen="PurchaseDetail"] a{color:#14213D;text-decoration:none}
+#dc-root[data-screen="PurchaseDetail"] a:hover{opacity:.9}
+body{margin:0}
+#dc-root[data-screen="Report"] a{color:#14213D;text-decoration:none}
+#dc-root[data-screen="Report"] a:hover{opacity:.9}
+#dc-root[data-screen="Report"] input{accent-color:#14213D;width:18px;height:18px;margin:0}
+body{margin:0}
+#dc-root[data-screen="SetRules"] a{color:#14213D;text-decoration:none}
+#dc-root[data-screen="SetRules"] a:hover{opacity:.9}
+#dc-root[data-screen="SetRules"] textarea::placeholder{color:#666C7E}
 </style>
-<link rel="stylesheet" href="site.css">
 </head>
 <body>
 <div class="dc-stage"><div class="dc-box"><span class="dc-btn dc-btn-l1"></span><span class="dc-btn dc-btn-l2"></span><span class="dc-btn dc-btn-r"></span><div class="dc-screen"><div id="dc-frame"><div id="dc-root"></div></div><span class="dc-camera"></span></div></div></div>
-<template id="dc-template">
+<template id="tpl-BasketActive" data-title="Basket – active">
+<div style="width: 390px; height: 844px; display: flex; flex-direction: column; background: #EEECE6; color: #14213D; font-family: 'Figtree', sans-serif; overflow: hidden; position: relative">
+
+  <header style="padding: 16px 16px 8px; display: flex; align-items: center; justify-content: space-between">
+    <a href="#/Main" aria-label="Back to Agents" style="width: 44px; height: 44px; border-radius: 9999px; background: #E7E2D7; color: #14213D; display: inline-flex; align-items: center; justify-content: center">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    </a>
+    <span style="font-size: 13px; line-height: 18px; font-weight: 600; color: #4A5470">Agent Pass</span>
+    <div style="width: 44px"></div>
+  </header>
+
+  <main style="flex: 1; overflow-y: auto; padding: 8px 16px 24px; display: flex; flex-direction: column; gap: 16px">
+
+    <sc-if value="{{ showBanner }}" hint-placeholder-val="{{ true }}">
+      <div role="status" style="border-radius: 20px; background: #BFDDD6; color: #0F3B38; padding: 16px; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px">
+        <div style="display: flex; align-items: flex-start; gap: 8px">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#0F3B38" stroke="#BFDDD6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+          <p style="margin: 0; font-size: 14px; line-height: 20px">Basket is connected. We'll check every purchase against your rules.</p>
+        </div>
+        <button type="button" onClick="{{ dismiss }}" aria-label="Dismiss banner" style="width: 32px; height: 32px; border: 0; border-radius: 9999px; background: transparent; color: #0F3B38; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </sc-if>
+
+    <section style="display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
+        <div style="display: flex; align-items: center; gap: 16px">
+          <div style="width: 48px; height: 48px; border-radius: 20px; background: #14213D; color: #FBF8F1; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 11-1 9M19 11l-4-7M2 11h20M3.5 11l1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4M4.5 15.5h15M5 11l4-7M9 11l1 9"/></svg>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 2px">
+            <div style="display: flex; align-items: center; gap: 6px">
+              <h1 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-size: 30px; line-height: 34px; font-weight: 600; letter-spacing: -0.8px">Basket</h1>
+              <span style="padding: 2px 8px; border-radius: 9999px; background: #DFE7F0; color: #14213D; display: inline-flex; align-items: center; gap: 4px; font-size: 11px; line-height: 14px; font-weight: 600">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg>Verified</span>
+            </div>
+            <span style="font-size: 14px; line-height: 20px; color: #4A5470">Grocery agent</span>
+          </div>
+        </div>
+        <span role="status" style="padding: 4px 10px; border-radius: 9999px; background: #BFDDD6; color: #0F3B38; display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; font-size: 11px; line-height: 14px; font-weight: 600">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Active</span>
+      </div>
+
+      <div style="min-height: 52px; box-sizing: border-box; padding: 12px 16px; border-radius: 20px; background: #E7E2D7; display: flex; align-items: center; justify-content: space-between; gap: 16px">
+        <span style="font-size: 15px; line-height: 20px; font-weight: 600">Pause Basket</span>
+        <button type="button" role="switch" aria-checked="{{ pausedAria }}" aria-label="Pause Basket" onClick="{{ togglePause }}" style="{{ switchStyle }}">
+          <span style="width: 24px; height: 24px; border-radius: 9999px; background: #FBF8F1; box-shadow: 0 1px 2px rgba(0,0,0,0.15)"></span>
+        </button>
+      </div>
+    </section>
+
+    <section style="border-radius: 20px; background: #FBF8F1; border: 1px solid #DDD7CA; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; align-items: center; justify-content: space-between">
+        <h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-size: 19px; line-height: 24px; font-weight: 600">Monthly budget</h2>
+        <span style="font-size: 13px; line-height: 18px; font-weight: 600; color: #2A716C; font-variant-numeric: tabular-nums">21% used</span>
+      </div>
+      <p style="margin: 0; font-size: 16px; line-height: 24px; font-variant-numeric: tabular-nums"><strong style="font-weight: 600">£32.10</strong> of £150.00 used this month</p>
+      <div role="progressbar" aria-valuenow="21" aria-valuemin="0" aria-valuemax="100" aria-label="Monthly budget used" style="width: 100%; height: 10px; border-radius: 9999px; background: #E7E2D7; overflow: hidden">
+        <div style="width: 21.4%; height: 100%; border-radius: 9999px; background: #2A716C"></div>
+      </div>
+      <p style="margin: 0; font-size: 14px; line-height: 20px; color: #4A5470; font-variant-numeric: tabular-nums">£117.90 left · resets 1 Jan</p>
+    </section>
+
+    <section style="border-radius: 20px; background: #FBF8F1; border: 1px solid #DDD7CA; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+        <h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-size: 19px; line-height: 24px; font-weight: 600">Your rules</h2>
+        <a href="#/CheckRules" style="font-size: 13px; line-height: 18px; font-weight: 600; text-decoration: underline">Edit rules</a>
+      </div>
+      <p style="margin: 0; font-size: 14px; line-height: 20px; color: #4A5470; font-variant-numeric: tabular-nums">Tesco only · Up to £100.00 per order · Ask me over £40.00 · Max 1 order a week</p>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; align-items: center; justify-content: space-between">
+        <h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-size: 19px; line-height: 24px; font-weight: 600">Basket's jobs</h2>
+        <a href="#/GiveJob" style="font-size: 13px; line-height: 18px; font-weight: 600; text-decoration: underline">Add a job</a>
+      </div>
+      <div style="border-radius: 20px; background: #FBF8F1; border: 1px solid #DDD7CA; overflow: hidden">
+        <a href="#/GiveJobUsuals" style="padding: 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #14213D">
+          <span style="display: flex; align-items: center; gap: 12px; min-width: 0">
+            <span style="width: 36px; height: 36px; border-radius: 12px; background: #DFE7F0; color: #14213D; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></span>
+            <span style="display: flex; flex-direction: column; min-width: 0">
+              <span style="font-family: 'Figtree', sans-serif; font-size: 16px; line-height: 22px; font-weight: 600">Weekly usuals</span>
+              <span style="font-size: 14px; line-height: 20px; color: #4A5470">Every Friday · next Fri 12 Dec</span>
+            </span>
+          </span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#666C7E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+        <a href="#/GiveJob" style="padding: 16px; border-top: 1px solid #DDD7CA; display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #14213D">
+          <span style="display: flex; align-items: center; gap: 12px; min-width: 0">
+            <span style="width: 36px; height: 36px; border-radius: 12px; background: #F7E4C9; color: #8A4E0C; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></span>
+            <span style="display: flex; flex-direction: column; min-width: 0">
+              <span style="font-family: 'Figtree', sans-serif; font-size: 16px; line-height: 22px; font-weight: 600">Dinner for 3</span>
+              <span style="font-size: 14px; line-height: 20px; color: #8A4E0C; font-weight: 600">Sat 13 Dec · Needs you</span>
+            </span>
+          </span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#666C7E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; align-items: center; justify-content: space-between">
+        <h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-size: 19px; line-height: 24px; font-weight: 600">Recent activity</h2>
+        <a href="#/DividerControl" style="font-size: 13px; line-height: 18px; font-weight: 600; text-decoration: underline">See all</a>
+      </div>
+      <div style="border-radius: 20px; background: #FBF8F1; border: 1px solid #DDD7CA; overflow: hidden">
+        <a href="#/DividerControl" style="padding: 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #14213D">
+          <span style="display: flex; align-items: center; gap: 8px; min-width: 0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#2A716C" stroke="#FBF8F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+            <span style="display: flex; flex-direction: column; min-width: 0">
+              <span style="font-family: 'Figtree', sans-serif; font-size: 16px; line-height: 22px; font-weight: 600">Tesco</span>
+              <span style="font-size: 14px; line-height: 20px; color: #4A5470; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Weekly usuals · Allowed, under £40</span>
+            </span>
+          </span>
+          <span style="font-family: 'Figtree', sans-serif; font-size: 16px; line-height: 22px; font-weight: 600; font-variant-numeric: tabular-nums; flex-shrink: 0">£32.10</span>
+        </a>
+        <a href="#/GiveJob" style="padding: 16px; border-top: 1px solid #DDD7CA; display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #14213D">
+          <span style="display: flex; align-items: center; gap: 8px; min-width: 0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8A4E0C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M18 11V6a2 2 0 0 0-4 0M14 10V4a2 2 0 0 0-4 0v2M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-6-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
+            <span style="display: flex; flex-direction: column; min-width: 0">
+              <span style="font-family: 'Figtree', sans-serif; font-size: 16px; line-height: 22px; font-weight: 600">Tesco</span>
+              <span style="font-size: 14px; line-height: 20px; color: #4A5470; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Dinner for 3 · Needs you: over £40</span>
+            </span>
+          </span>
+          <span style="font-family: 'Figtree', sans-serif; font-size: 16px; line-height: 22px; font-weight: 600; font-variant-numeric: tabular-nums; flex-shrink: 0">£52.40</span>
+        </a>
+      </div>
+    </section>
+
+    <a href="#/Main" style="min-height: 44px; border-radius: 20px; color: #D13A25; font-size: 15px; line-height: 20px; font-weight: 600; display: flex; align-items: center; justify-content: center">Disconnect Basket</a>
+  </main>
+
+  <nav aria-label="Main navigation" style="border-top: 1px solid #DDD7CA; background: #FBF8F1; padding: 8px 8px 16px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr))">
+    <a href="#/" style="min-height: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: #4A5470; font-size: 11px; line-height: 14px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>Home</a>
+    <a href="#" style="min-height: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: #4A5470; font-size: 11px; line-height: 14px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 4 4-4 4M20 7H4M8 21l-4-4 4-4M4 17h16"/></svg>Payments</a>
+    <a href="#" style="min-height: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: #4A5470; font-size: 11px; line-height: 14px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></svg>Cards</a>
+    <a href="#/BasketActive" aria-current="page" style="min-height: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: #14213D; font-size: 11px; line-height: 14px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="#C9CFDD" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></svg>Agents</a>
+    <a href="#" style="min-height: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: #4A5470; font-size: 11px; line-height: 14px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>More</a>
+  </nav>
+</div>
+</template>
+<template id="tpl-CheckRules" data-title="Check your rules">
+<div style="width: 390px; height: 844px; display: flex; flex-direction: column; background: #EEECE6; color: #14213D; font-family: 'Figtree', sans-serif; overflow: hidden; position: relative">
+
+  <header style="padding: 16px 16px 8px; display: flex; align-items: center; gap: 8px">
+    <a href="#/SetRules" aria-label="Back to Set Basket's rules" style="width: 44px; height: 44px; border-radius: 9999px; background: #E7E2D7; color: #14213D; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    </a>
+    <h1 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-size: 30px; line-height: 34px; font-weight: 600; letter-spacing: -0.8px">Check your rules</h1>
+  </header>
+
+  <main style="flex: 1; overflow-y: auto; padding: 8px 16px 32px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px">
+    <div style="display: flex; flex-direction: column; gap: 16px">
+
+      <sc-if value="{{ showQuestion }}" hint-placeholder-val="{{ true }}">
+        <section aria-label="Clarifying question" style="border-radius: 20px; background: #F7E4C9; border: 1px solid #E3A248; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+          <div style="display: flex; align-items: flex-start; gap: 8px">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#8A4E0C" stroke="#F7E4C9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>
+            <p style="margin: 0; font-family: 'Figtree', sans-serif; font-size: 16px; line-height: 22px; font-weight: 600; color: #4C2700">You said 'nothing silly' — what should we block?</p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <sc-for list="{{ blocks }}" as="b" hint-placeholder-count="3">
+              <button type="button" onClick="{{ b.toggle }}" aria-pressed="{{ b.pressed }}" style="{{ b.style }}">{{ b.label }}</button>
+            </sc-for>
+            <button type="button" onClick="{{ skip }}" style="min-height: 36px; padding: 6px 12px; border-radius: 9999px; background: rgba(255,255,255,0.6); color: #8A4E0C; border: 0; font-family: 'Figtree', sans-serif; font-size: 13px; line-height: 18px; font-weight: 600; cursor: pointer">Skip</button>
+          </div>
+        </section>
+      </sc-if>
+
+      <section style="border-radius: 20px; background: #FBF8F1; border: 1px solid #DDD7CA; padding: 16px; display: flex; flex-direction: column; gap: 4px">
+        <h2 style="margin: 0; padding-bottom: 8px; border-bottom: 1px solid #DDD7CA; font-family: 'Fraunces', Georgia, serif; font-size: 19px; line-height: 24px; font-weight: 600">Here's what Basket will be allowed to do</h2>
+        <sc-for list="{{ rules }}" as="r" hint-placeholder-count="5">
+          <div style="{{ r.rowStyle }}">
+            <div>
+              <p style="margin: 0; font-size: 13px; line-height: 18px; font-weight: 600; color: #4A5470">{{ r.label }}</p>
+              <p style="margin: 0; font-family: 'Figtree', sans-serif; font-size: 16px; line-height: 22px; font-weight: 600; font-variant-numeric: tabular-nums">{{ r.value }}</p>
+            </div>
+            <button type="button" aria-label="{{ r.aria }}" style="width: 44px; height: 44px; border: 0; border-radius: 9999px; background: transparent; color: #14213D; display: inline-flex; align-items: center; justify-content: center; cursor: pointer">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+            </button>
+          </div>
+        </sc-for>
+        <sc-if value="{{ hasBlocked }}" hint-placeholder-val="{{ false }}">
+          <div style="padding: 12px 0 0; border-top: 1px solid #DDD7CA">
+            <p style="margin: 0; font-size: 13px; line-height: 18px; font-weight: 600; color: #4A5470">Never buy</p>
+            <p style="margin: 0; font-family: 'Figtree', sans-serif; font-size: 16px; line-height: 22px; font-weight: 600">{{ blockedText }}</p>
+          </div>
+        </sc-if>
+      </section>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 8px">
+      <p style="margin: 0; text-align: center; font-size: 14px; line-height: 20px; color: #4A5470">Basket can never change these. Only you can.</p>
+      <a href="#/DividerJobs" style="min-height: 48px; padding: 12px 24px; box-sizing: border-box; border-radius: 9999px; background: #D13A25; color: #FBF8F1; font-size: 15px; line-height: 20px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg>
+        Confirm with Face ID
+      </a>
+    </div>
+  </main>
+</div>
+</template>
+<template id="tpl-ChooseAgent" data-title="Choose an agent">
+<div style="width: 390px; height: 844px; display: flex; flex-direction: column; background: #EEECE6; color: #14213D; font-family: 'Figtree', sans-serif; overflow: hidden; position: relative">
+
+  <header style="padding: 16px 16px 8px; display: flex; align-items: center; gap: 8px">
+    <a href="#/Main" aria-label="Back to Agents" style="width: 44px; height: 44px; border-radius: 9999px; background: #E7E2D7; color: #14213D; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    </a>
+    <h1 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-size: 30px; line-height: 34px; font-weight: 600; letter-spacing: -0.8px">Choose an agent</h1>
+  </header>
+
+  <main style="flex: 1; overflow-y: auto; padding: 8px 16px 32px; display: flex; flex-direction: column; gap: 16px">
+    <div style="position: relative">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#666C7E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; left: 14px; top: 12px"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="search" aria-label="Search verified agents" placeholder="Search verified agents" style="width: 100%; box-sizing: border-box; min-height: 44px; padding: 10px 16px 10px 42px; border-radius: 12px; background: #E7E2D7; border: 1px solid #DDD7CA; font-family: 'Figtree', sans-serif; font-size: 14px; line-height: 20px; color: #14213D">
+    </div>
+
+    <section aria-label="Verified agents" style="display: flex; flex-direction: column; gap: 8px">
+      <button type="button" onClick="{{ openSheet }}" style="width: 100%; text-align: left; border-radius: 20px; background: #DFE7F0; border: 2px solid #14213D; padding: 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px; cursor: pointer; font-family: 'Figtree', sans-serif; color: #14213D">
+        <span style="display: flex; align-items: center; gap: 16px">
+          <span style="width: 44px; height: 44px; border-radius: 12px; background: #14213D; color: #FBF8F1; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 11-1 9M19 11l-4-7M2 11h20M3.5 11l1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4M4.5 15.5h15M5 11l4-7M9 11l1 9"/></svg>
+          </span>
+          <span style="display: flex; flex-direction: column; gap: 2px">
+            <span style="display: flex; align-items: center; gap: 6px">
+              <span style="font-family: 'Figtree', sans-serif; font-size: 16px; line-height: 22px; font-weight: 600">Basket</span>
+              <span style="padding: 2px 8px; border-radius: 9999px; background: #C9CFDD; color: #14213D; display: inline-flex; align-items: center; gap: 4px; font-size: 11px; line-height: 14px; font-weight: 600">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg>Verified</span>
+            </span>
+            <span style="font-size: 14px; line-height: 20px; color: #4A5470">Reorders your groceries</span>
+          </span>
+        </span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#14213D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+
+      <div style="border-radius: 20px; background: #FBF8F1; border: 1px solid #DDD7CA; padding: 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
+        <div style="display: flex; align-items: center; gap: 16px">
+          <div style="width: 44px; height: 44px; border-radius: 12px; background: #E7E2D7; color: #4A5470; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8H8M16 12H8"/></svg>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 2px">
+            <div style="display: flex; align-items: center; gap: 6px">
+              <span style="font-family: 'Figtree', sans-serif; font-size: 16px; line-height: 22px; font-weight: 600">BillBuddy</span>
+              <span style="padding: 2px 8px; border-radius: 9999px; background: #DFE7F0; color: #14213D; display: inline-flex; align-items: center; gap: 4px; font-size: 11px; line-height: 14px; font-weight: 600">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg>Verified</span>
+            </div>
+            <span style="font-size: 14px; line-height: 20px; color: #4A5470">Manages household bills</span>
+          </div>
+        </div>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#666C7E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </div>
+
+      <div style="border-radius: 20px; background: #FBF8F1; border: 1px solid #DDD7CA; padding: 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
+        <div style="display: flex; align-items: center; gap: 16px">
+          <div style="width: 44px; height: 44px; border-radius: 12px; background: #E7E2D7; color: #4A5470; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 2px">
+            <div style="display: flex; align-items: center; gap: 6px">
+              <span style="font-family: 'Figtree', sans-serif; font-size: 16px; line-height: 22px; font-weight: 600">TripMate</span>
+              <span style="padding: 2px 8px; border-radius: 9999px; background: #DFE7F0; color: #14213D; display: inline-flex; align-items: center; gap: 4px; font-size: 11px; line-height: 14px; font-weight: 600">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg>Verified</span>
+            </div>
+            <span style="font-size: 14px; line-height: 20px; color: #4A5470">Books travel</span>
+          </div>
+        </div>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#666C7E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </div>
+    </section>
+
+    <p style="margin: 0; padding-top: 4px; text-align: center; font-size: 14px; line-height: 20px; color: #4A5470">Only agents verified by your bank appear here.</p>
+  </main>
+
+  <sc-if value="{{ sheetOpen }}" hint-placeholder-val="{{ true }}">
+    <div role="dialog" aria-modal="true" aria-label="Basket" style="position: absolute; left: 0; right: 0; bottom: 0; background: #FBF8F1; border-radius: 24px 24px 0 0; border-top: 2px solid #DDD7CA; box-shadow: 0 -8px 24px rgba(20,33,61,0.10); padding: 24px; display: flex; flex-direction: column; gap: 16px">
+      <div style="width: 40px; height: 4px; border-radius: 9999px; background: #DDD7CA; margin: 0 auto"></div>
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
+        <div style="display: flex; align-items: center; gap: 8px">
+          <div style="width: 40px; height: 40px; border-radius: 12px; background: #14213D; color: #FBF8F1; display: flex; align-items: center; justify-content: center">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 11-1 9M19 11l-4-7M2 11h20M3.5 11l1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4M4.5 15.5h15M5 11l4-7M9 11l1 9"/></svg>
+          </div>
+          <div>
+            <h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-size: 18px; line-height: 24px; font-weight: 600; letter-spacing: -0.1px">Basket</h2>
+            <p style="margin: 0; font-size: 13px; line-height: 18px; font-weight: 600; color: #2A716C">Verified grocery agent</p>
+          </div>
+        </div>
+        <button type="button" onClick="{{ closeSheet }}" aria-label="Close" style="width: 44px; height: 44px; border: 0; border-radius: 9999px; background: #E7E2D7; color: #14213D; display: inline-flex; align-items: center; justify-content: center; cursor: pointer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <div style="border-radius: 12px; background: #DCEBE6; padding: 16px; display: flex; flex-direction: column; gap: 4px">
+          <p style="margin: 0; font-size: 13px; line-height: 18px; font-weight: 600; color: #2A716C">What Basket can do</p>
+          <div style="display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2A716C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+            Pay for groceries within your rules
+          </div>
+        </div>
+        <div style="border-radius: 12px; background: #E7E2D7; padding: 16px; display: flex; flex-direction: column; gap: 4px">
+          <p style="margin: 0; font-size: 13px; line-height: 18px; font-weight: 600">What Basket can never do</p>
+          <div style="display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D13A25" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg>
+            It can't change your limits
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D13A25" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg>
+            It can't see your balance
+          </div>
+        </div>
+      </div>
+      <a href="#/SetRules" style="min-height: 48px; padding: 12px 24px; box-sizing: border-box; border-radius: 9999px; background: #D13A25; color: #FBF8F1; font-size: 15px; line-height: 20px; font-weight: 600; display: flex; align-items: center; justify-content: center">Continue</a>
+    </div>
+  </sc-if>
+</div>
+</template>
+<template id="tpl-DividerControl" data-title="Divider – Control over transactions">
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #14213D; color: #FBF8F1; font-family: 'Figtree', sans-serif">
+  <a href="#/PurchaseDetail" aria-label="Continue to Purchase detail" style="position: absolute; inset: 0; box-sizing: border-box; padding: 56px 24px 48px; display: flex; flex-direction: column; justify-content: center; gap: 20px; color: #FBF8F1">
+    <span style="width: 56px; height: 56px; border-radius: 9999px; background: #D13A25; color: #FBF8F1; display: flex; align-items: center; justify-content: center">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.7 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+    </span>
+    <h1 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-size: 48px; line-height: 50px; font-weight: 600; letter-spacing: -1.5px">Control over transactions</h1>
+    <p style="margin: 0; font-size: 18px; line-height: 26px; color: #C9CFDD">See why Basket bought something, and tell your bank when it wasn't right.</p>
+    <span style="margin-top: 24px; display: inline-flex; align-items: center; gap: 8px; font-size: 15px; line-height: 20px; font-weight: 600">Tap anywhere to continue
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </span>
+  </a>
+</div>
+</template>
+<template id="tpl-DividerJobs" data-title="Divider – Give Basket a job">
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #14213D; color: #FBF8F1; font-family: 'Figtree', sans-serif">
+  <a href="#/BasketActive" aria-label="Continue to Basket" style="position: absolute; inset: 0; box-sizing: border-box; padding: 56px 24px 48px; display: flex; flex-direction: column; justify-content: center; gap: 20px; color: #FBF8F1">
+    <span style="width: 56px; height: 56px; border-radius: 9999px; background: #D13A25; color: #FBF8F1; display: flex; align-items: center; justify-content: center">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 11-1 9M19 11l-4-7M2 11h20M3.5 11l1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4M4.5 15.5h15M5 11l4-7M9 11l1 9"/></svg>
+    </span>
+    <h1 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-size: 48px; line-height: 50px; font-weight: 600; letter-spacing: -1.5px">Give Basket a job</h1>
+    <p style="margin: 0; font-size: 18px; line-height: 26px; color: #C9CFDD">Tell Basket what to buy, then see it at work within your rules.</p>
+    <span style="margin-top: 24px; display: inline-flex; align-items: center; gap: 8px; font-size: 15px; line-height: 20px; font-weight: 600">Tap anywhere to continue
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </span>
+  </a>
+</div>
+</template>
+<template id="tpl-DividerSetup" data-title="Divider – Set up an agent">
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #14213D; color: #FBF8F1; font-family: 'Figtree', sans-serif">
+  <a href="#/Main" aria-label="Continue to Agents" style="position: absolute; inset: 0; box-sizing: border-box; padding: 56px 24px 48px; display: flex; flex-direction: column; justify-content: center; gap: 20px; color: #FBF8F1">
+    <span style="width: 56px; height: 56px; border-radius: 9999px; background: #D13A25; color: #FBF8F1; display: flex; align-items: center; justify-content: center">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></svg>
+    </span>
+    <h1 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-size: 48px; line-height: 50px; font-weight: 600; letter-spacing: -1.5px">Set up an agent</h1>
+    <p style="margin: 0; font-size: 18px; line-height: 26px; color: #C9CFDD">Connect Basket, then tell your bank what it’s allowed to spend.</p>
+    <span style="margin-top: 24px; display: inline-flex; align-items: center; gap: 8px; font-size: 15px; line-height: 20px; font-weight: 600">Tap anywhere to continue
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </span>
+  </a>
+</div>
+</template>
+<template id="tpl-GiveJob" data-title="Give Basket a job">
+<div style="width: 390px; height: 844px; display: flex; flex-direction: column; background: #EEECE6; color: #14213D; font-family: 'Figtree', sans-serif; overflow: hidden; position: relative">
+
+  <header style="padding: 16px 16px 8px; display: flex; align-items: center; gap: 8px">
+    <a href="#/BasketActive" aria-label="Back to Basket" style="width: 44px; height: 44px; border-radius: 9999px; background: #E7E2D7; color: #14213D; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    </a>
+    <h1 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-size: 30px; line-height: 34px; font-weight: 600; letter-spacing: -0.8px">Give Basket a job</h1>
+  </header>
+
+  <main style="flex: 1; overflow-y: auto; padding: 8px 16px 24px; display: flex; flex-direction: column; gap: 16px">
+    <p style="margin: 0; font-size: 16px; line-height: 24px; color: #4A5470">Tell Basket what to buy. It always stays within your rules.</p>
+
+    <div role="radiogroup" aria-label="Choose a job" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+      <button type="button" role="radio" aria-checked="{{ usualsChecked }}" onClick="{{ pickUsuals }}" style="{{ usualsCard }}">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+        <span style="font-family: 'Figtree', sans-serif; font-size: 16px; line-height: 22px; font-weight: 600">Reorder my usuals</span>
+        <span style="font-size: 13px; line-height: 18px; color: #4A5470">Same items, on a schedule</span>
+      </button>
+      <button type="button" role="radio" aria-checked="{{ mealChecked }}" onClick="{{ pickMeal }}" style="{{ mealCard }}">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+        <span style="font-family: 'Figtree', sans-serif; font-size: 16px; line-height: 22px; font-weight: 600">Plan a meal</span>
+        <span style="font-size: 13px; line-height: 18px; color: #4A5470">Basket picks the ingredients</span>
+      </button>
+    </div>
+
+    <sc-if value="{{ isMeal }}" hint-placeholder-val="{{ true }}">
+      <section style="display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <label for="occasion" style="font-size: 13px; line-height: 18px; font-weight: 600">What's it for?</label>
+          <input id="occasion" type="text" value="{{ occasion }}" onChange="{{ onOccasion }}" style="min-height: 48px; box-sizing: border-box; padding: 12px 16px; border-radius: 12px; border: 2px solid #14213D; font-family: 'Figtree', sans-serif; font-size: 16px; line-height: 24px; color: #14213D">
+        </div>
+
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 16px; border-radius: 20px; background: #E7E2D7">
+          <span style="font-size: 15px; line-height: 20px; font-weight: 600">People</span>
+          <div style="display: flex; align-items: center; gap: 12px">
+            <button type="button" onClick="{{ fewer }}" aria-label="Fewer people" style="width: 44px; height: 44px; border-radius: 9999px; border: 1px solid #DDD7CA; background: #FBF8F1; color: #14213D; font-size: 20px; line-height: 20px; cursor: pointer">−</button>
+            <span aria-live="polite" style="min-width: 24px; text-align: center; font-family: 'Figtree', sans-serif; font-size: 22px; line-height: 28px; font-weight: 700; font-variant-numeric: tabular-nums">{{ people }}</span>
+            <button type="button" onClick="{{ more }}" aria-label="More people" style="width: 44px; height: 44px; border-radius: 9999px; border: 1px solid #DDD7CA; background: #FBF8F1; color: #14213D; font-size: 20px; line-height: 20px; cursor: pointer">+</button>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span style="font-size: 13px; line-height: 18px; font-weight: 600">When</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <sc-for list="{{ days }}" as="d" hint-placeholder-count="3">
+              <button type="button" onClick="{{ d.pick }}" aria-pressed="{{ d.pressed }}" style="{{ d.style }}">{{ d.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span style="font-size: 13px; line-height: 18px; font-weight: 600">Anything to avoid?</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <sc-for list="{{ diets }}" as="d" hint-placeholder-count="4">
+              <button type="button" onClick="{{ d.pick }}" aria-pressed="{{ d.pressed }}" style="{{ d.style }}">{{ d.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{ isUsuals }}" hint-placeholder-val="{{ false }}">
+      <section style="display: flex; flex-direction: column; gap: 16px">
+        <div style="border-radius: 20px; border: 1px solid #DDD7CA; padding: 8px 16px; display: flex; flex-direction: column">
+          <p style="margin: 0; padding: 8px 0; font-size: 13px; line-height: 18px; font-weight: 600; color: #4A5470">Your usual items</p>
+          <sc-for list="{{ usuals }}" as="u" hint-placeholder-count="6">
+            <label style="min-height: 40px; display: flex; align-items: center; gap: 12px; font-size: 14px; line-height: 20px; cursor: pointer">
+              <input type="checkbox" checked="{{ u.checked }}" onChange="{{ u.toggle }}" style="width: 18px; height: 18px; margin: 0">
+              <span style="flex: 1">{{ u.name }}</span>
+            </label>
+          </sc-for>
+          <p style="margin: 0; padding: 8px 0; font-size: 13px; line-height: 18px; color: #4A5470">And 8 more. Basket learnt these from your last 3 Tesco orders.</p>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span style="font-size: 13px; line-height: 18px; font-weight: 600">How often</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <sc-for list="{{ freqs }}" as="f" hint-placeholder-count="2">
+              <button type="button" onClick="{{ f.pick }}" aria-pressed="{{ f.pressed }}" style="{{ f.style }}">{{ f.label }}</button>
+            </sc-for>
+          </div>
+          <p style="margin: 0; font-size: 14px; line-height: 20px; color: #4A5470">Next order: Fri 12 Dec</p>
+        </div>
+      </section>
+    </sc-if>
+
+    <div style="display: flex; flex-direction: column; gap: 4px; margin-top: auto">
+      <a href="#/DividerControl" style="min-height: 48px; padding: 12px 24px; box-sizing: border-box; border-radius: 9999px; background: #D13A25; color: #FBF8F1; font-size: 15px; line-height: 20px; font-weight: 600; display: flex; align-items: center; justify-content: center">Give Basket this job</a>
+      <a href="#/BasketActive" style="min-height: 44px; border-radius: 20px; font-size: 13px; line-height: 18px; font-weight: 600; display: flex; align-items: center; justify-content: center">Not now</a>
+    </div>
+  </main>
+</div>
+</template>
+<template id="tpl-GiveJobUsuals" data-title="Give Basket a job – usuals selected">
+<div style="width: 390px; height: 844px; display: flex; flex-direction: column; background: #EEECE6; color: #14213D; font-family: 'Figtree', sans-serif; overflow: hidden; position: relative">
+
+  <header style="padding: 16px 16px 8px; display: flex; align-items: center; gap: 8px">
+    <a href="#/BasketActive" aria-label="Back to Basket" style="width: 44px; height: 44px; border-radius: 9999px; background: #E7E2D7; color: #14213D; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    </a>
+    <h1 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-size: 30px; line-height: 34px; font-weight: 600; letter-spacing: -0.8px">Give Basket a job</h1>
+  </header>
+
+  <main style="flex: 1; overflow-y: auto; padding: 8px 16px 24px; display: flex; flex-direction: column; gap: 16px">
+    <p style="margin: 0; font-size: 16px; line-height: 24px; color: #4A5470">Tell Basket what to buy. It always stays within your rules.</p>
+
+    <div role="radiogroup" aria-label="Choose a job" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+      <button type="button" role="radio" aria-checked="{{ usualsChecked }}" onClick="{{ pickUsuals }}" style="{{ usualsCard }}">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+        <span style="font-family: 'Figtree', sans-serif; font-size: 16px; line-height: 22px; font-weight: 600">Reorder my usuals</span>
+        <span style="font-size: 13px; line-height: 18px; color: #4A5470">Same items, on a schedule</span>
+      </button>
+      <button type="button" role="radio" aria-checked="{{ mealChecked }}" onClick="{{ pickMeal }}" style="{{ mealCard }}">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+        <span style="font-family: 'Figtree', sans-serif; font-size: 16px; line-height: 22px; font-weight: 600">Plan a meal</span>
+        <span style="font-size: 13px; line-height: 18px; color: #4A5470">Basket picks the ingredients</span>
+      </button>
+    </div>
+
+    <sc-if value="{{ isMeal }}" hint-placeholder-val="{{ true }}">
+      <section style="display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <label for="occasion" style="font-size: 13px; line-height: 18px; font-weight: 600">What's it for?</label>
+          <input id="occasion" type="text" value="{{ occasion }}" onChange="{{ onOccasion }}" style="min-height: 48px; box-sizing: border-box; padding: 12px 16px; border-radius: 12px; border: 2px solid #14213D; font-family: 'Figtree', sans-serif; font-size: 16px; line-height: 24px; color: #14213D">
+        </div>
+
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 16px; border-radius: 20px; background: #E7E2D7">
+          <span style="font-size: 15px; line-height: 20px; font-weight: 600">People</span>
+          <div style="display: flex; align-items: center; gap: 12px">
+            <button type="button" onClick="{{ fewer }}" aria-label="Fewer people" style="width: 44px; height: 44px; border-radius: 9999px; border: 1px solid #DDD7CA; background: #FBF8F1; color: #14213D; font-size: 20px; line-height: 20px; cursor: pointer">−</button>
+            <span aria-live="polite" style="min-width: 24px; text-align: center; font-family: 'Figtree', sans-serif; font-size: 22px; line-height: 28px; font-weight: 700; font-variant-numeric: tabular-nums">{{ people }}</span>
+            <button type="button" onClick="{{ more }}" aria-label="More people" style="width: 44px; height: 44px; border-radius: 9999px; border: 1px solid #DDD7CA; background: #FBF8F1; color: #14213D; font-size: 20px; line-height: 20px; cursor: pointer">+</button>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span style="font-size: 13px; line-height: 18px; font-weight: 600">When</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <sc-for list="{{ days }}" as="d" hint-placeholder-count="3">
+              <button type="button" onClick="{{ d.pick }}" aria-pressed="{{ d.pressed }}" style="{{ d.style }}">{{ d.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span style="font-size: 13px; line-height: 18px; font-weight: 600">Anything to avoid?</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <sc-for list="{{ diets }}" as="d" hint-placeholder-count="4">
+              <button type="button" onClick="{{ d.pick }}" aria-pressed="{{ d.pressed }}" style="{{ d.style }}">{{ d.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{ isUsuals }}" hint-placeholder-val="{{ false }}">
+      <section style="display: flex; flex-direction: column; gap: 16px">
+        <div style="border-radius: 20px; border: 1px solid #DDD7CA; padding: 8px 16px; display: flex; flex-direction: column">
+          <p style="margin: 0; padding: 8px 0; font-size: 13px; line-height: 18px; font-weight: 600; color: #4A5470">Your usual items</p>
+          <sc-for list="{{ usuals }}" as="u" hint-placeholder-count="6">
+            <label style="min-height: 40px; display: flex; align-items: center; gap: 12px; font-size: 14px; line-height: 20px; cursor: pointer">
+              <input type="checkbox" checked="{{ u.checked }}" onChange="{{ u.toggle }}" style="width: 18px; height: 18px; margin: 0">
+              <span style="flex: 1">{{ u.name }}</span>
+            </label>
+          </sc-for>
+          <p style="margin: 0; padding: 8px 0; font-size: 13px; line-height: 18px; color: #4A5470">And 8 more. Basket learnt these from your last 3 Tesco orders.</p>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span style="font-size: 13px; line-height: 18px; font-weight: 600">How often</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <sc-for list="{{ freqs }}" as="f" hint-placeholder-count="2">
+              <button type="button" onClick="{{ f.pick }}" aria-pressed="{{ f.pressed }}" style="{{ f.style }}">{{ f.label }}</button>
+            </sc-for>
+          </div>
+          <p style="margin: 0; font-size: 14px; line-height: 20px; color: #4A5470">Next order: Fri 12 Dec</p>
+        </div>
+      </section>
+    </sc-if>
+
+    <div style="display: flex; flex-direction: column; gap: 4px; margin-top: auto">
+      <a href="#/DividerControl" style="min-height: 48px; padding: 12px 24px; box-sizing: border-box; border-radius: 9999px; background: #D13A25; color: #FBF8F1; font-size: 15px; line-height: 20px; font-weight: 600; display: flex; align-items: center; justify-content: center">Give Basket this job</a>
+      <a href="#/BasketActive" style="min-height: 44px; border-radius: 20px; font-size: 13px; line-height: 18px; font-weight: 600; display: flex; align-items: center; justify-content: center">Not now</a>
+    </div>
+  </main>
+</div>
+</template>
+<template id="tpl-Landing" data-title="Agent Pass – landing">
 <div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #D13A25; color: #FBF8F1; font-family: 'Figtree', sans-serif">
 
   <svg width="390" height="844" viewBox="0 0 390 844" aria-hidden="true" style="position: absolute; inset: 0">
@@ -62,7 +652,7 @@ a{color:#14213D;text-decoration:none}a:hover{opacity:.92}
         <li style="padding-left: 12px; border-left: 3px solid #FBF8F1">Reorder your usuals every week</li>
         <li style="padding-left: 12px; border-left: 3px solid #FBF8F1">Plan a dinner for 3, within budget</li>
       </ul>
-      <a href="DividerSetup.html" style="min-height: 56px; box-sizing: border-box; padding: 14px 24px; border-radius: 9999px; background: #FBF8F1; color: #14213D; font-size: 17px; line-height: 22px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px">
+      <a href="#/DividerSetup" style="min-height: 56px; box-sizing: border-box; padding: 14px 24px; border-radius: 9999px; background: #FBF8F1; color: #14213D; font-size: 17px; line-height: 22px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px">
         Start
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </a>
@@ -70,14 +660,547 @@ a{color:#14213D;text-decoration:none}a:hover{opacity:.92}
   </div>
 </div>
 </template>
+<template id="tpl-Main" data-title="Agents – empty state">
+<div style="width: 390px; height: 844px; display: flex; flex-direction: column; background: #EEECE6; color: #14213D; font-family: 'Figtree', sans-serif; overflow: hidden; position: relative">
+
+  <header style="padding: 24px 16px 16px; display: flex; align-items: center; justify-content: space-between">
+    <h1 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.5px">Agents</h1>
+    <span style="padding: 4px 10px; border-radius: 9999px; background: #DFE7F0; color: #14213D; display: inline-flex; align-items: center; gap: 4px; font-size: 11px; line-height: 14px; font-weight: 600; letter-spacing: 0.2px">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.7 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+      Agent Pass
+    </span>
+  </header>
+
+  <main style="flex: 1; overflow-y: auto; padding: 8px 16px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px">
+    <div style="display: flex; flex-direction: column; gap: 24px">
+      <section style="border-radius: 24px; background: #14213D; padding: 28px 24px; display: flex; flex-direction: column; gap: 16px">
+        <div style="width: 48px; height: 48px; border-radius: 9999px; background: #D13A25; color: #FBF8F1; display: flex; align-items: center; justify-content: center">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></svg>
+        </div>
+        <h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-size: 30px; line-height: 34px; font-weight: 600; letter-spacing: -0.6px; color: #FBF8F1">Let an AI agent shop for you, <span style="color: #F2553D">on your terms</span></h2>
+        <p style="margin: 0; font-size: 15px; line-height: 22px; color: #C9CFDD">Give a verified agent a spending allowance that your bank enforces.</p>
+      </section>
+
+      <section aria-label="How Agent Pass works" style="display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; align-items: flex-start; gap: 16px">
+          <div style="width: 40px; height: 40px; border-radius: 12px; background: #DCEBE6; color: #2A716C; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 4px">
+            <p style="margin: 0; font-family: 'Figtree', sans-serif; font-size: 16px; line-height: 22px; font-weight: 600">You set the limits, we enforce them</p>
+            <p style="margin: 0; font-size: 14px; line-height: 20px; color: #4A5470">Any payment over your cap or at the wrong shop is declined automatically.</p>
+          </div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 16px">
+          <div style="width: 40px; height: 40px; border-radius: 12px; background: #DFE7F0; color: #14213D; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8H8M16 12H8M13 16H8"/></svg>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 4px">
+            <p style="margin: 0; font-family: 'Figtree', sans-serif; font-size: 16px; line-height: 22px; font-weight: 600">See everything it buys, in plain English</p>
+            <p style="margin: 0; font-size: 14px; line-height: 20px; color: #4A5470">Every purchase explains what was bought and which rule allowed it.</p>
+          </div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 16px">
+          <div style="width: 40px; height: 40px; border-radius: 12px; background: #F7DCD4; color: #D13A25; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 15V9M14 15V9"/></svg>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 4px">
+            <p style="margin: 0; font-family: 'Figtree', sans-serif; font-size: 16px; line-height: 22px; font-weight: 600">Pause it in one tap</p>
+            <p style="margin: 0; font-size: 14px; line-height: 20px; color: #4A5470">Stop all agent payments instantly whenever something doesn't look right.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <sc-if value="{{ showInfo }}" hint-placeholder-val="{{ false }}">
+        <div style="border-radius: 12px; background: #E7E2D7; padding: 12px 16px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; line-height: 20px">
+          <span>Agents can never change your limits.</span>
+          <span>Agents can never see your balance.</span>
+          <span>Anything outside your rules is declined by the bank.</span>
+        </div>
+      </sc-if>
+      <a href="#/ChooseAgent" style="min-height: 48px; padding: 12px 24px; box-sizing: border-box; border-radius: 9999px; background: #D13A25; color: #FBF8F1; font-size: 15px; line-height: 20px; font-weight: 600; display: flex; align-items: center; justify-content: center">Connect an agent</a>
+      <button type="button" onClick="{{ toggleInfo }}" style="min-height: 44px; border: 0; background: transparent; border-radius: 20px; color: #14213D; font-family: 'Figtree', sans-serif; font-size: 13px; line-height: 18px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        How Agent Pass protects you
+      </button>
+    </div>
+  </main>
+
+  <nav aria-label="Main navigation" style="border-top: 1px solid #DDD7CA; background: #FBF8F1; padding: 8px 8px 16px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr))">
+    <a href="#/" style="min-height: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: #4A5470; font-size: 11px; line-height: 14px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>Home</a>
+    <a href="#" style="min-height: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: #4A5470; font-size: 11px; line-height: 14px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 4 4-4 4M20 7H4M8 21l-4-4 4-4M4 17h16"/></svg>Payments</a>
+    <a href="#" style="min-height: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: #4A5470; font-size: 11px; line-height: 14px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></svg>Cards</a>
+    <a href="#/Main" aria-current="page" style="min-height: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: #14213D; font-size: 11px; line-height: 14px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="#C9CFDD" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></svg>Agents</a>
+    <a href="#" style="min-height: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: #4A5470; font-size: 11px; line-height: 14px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>More</a>
+  </nav>
+</div>
+</template>
+<template id="tpl-PurchaseDetail" data-title="Purchase detail">
+<div style="width: 390px; height: 844px; display: flex; flex-direction: column; background: #EEECE6; color: #14213D; font-family: 'Figtree', sans-serif; overflow: hidden; position: relative">
+
+  <header style="padding: 16px 16px 8px; display: flex; align-items: center; gap: 8px">
+    <a href="#/BasketActive" aria-label="Back to Basket" style="width: 44px; height: 44px; border-radius: 9999px; background: #E7E2D7; color: #14213D; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    </a>
+    <h1 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-size: 30px; line-height: 34px; font-weight: 600; letter-spacing: -0.8px">Purchase detail</h1>
+  </header>
+
+  <main style="flex: 1; overflow-y: auto; padding: 8px 16px 32px; display: flex; flex-direction: column; gap: 16px">
+    <section style="border-radius: 20px; background: #FBF8F1; border: 1px solid #DDD7CA; padding: 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px">
+      <div>
+        <p style="margin: 0; font-family: 'Figtree', sans-serif; font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -0.2px">Tesco</p>
+        <p style="margin: 0; font-size: 14px; line-height: 20px; color: #4A5470; font-variant-numeric: tabular-nums">Fri 5 Dec, 09:14</p>
+      </div>
+      <p style="margin: 0; font-family: 'Figtree', sans-serif; font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.3px; font-variant-numeric: tabular-nums">£32.10</p>
+    </section>
+
+    <section style="border-radius: 20px; background: #DFE7F0; padding: 16px; display: flex; align-items: flex-start; gap: 12px">
+      <span style="width: 36px; height: 36px; border-radius: 12px; background: #14213D; color: #FBF8F1; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></span>
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-size: 19px; line-height: 24px; font-weight: 600; color: #14213D">Why Basket bought this</h2>
+        <p style="margin: 0; font-size: 14px; line-height: 20px; color: #4A5470">Your weekly usuals job: the same 14 items you order every Friday.</p>
+        <a href="#/GiveJob" style="padding-top: 4px; font-size: 13px; line-height: 18px; font-weight: 600; text-decoration: underline">See this job</a>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 8px">
+      <h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-size: 19px; line-height: 24px; font-weight: 600">Why this was allowed</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <sc-for list="{{ reasons }}" as="r" hint-placeholder-count="3">
+          <span style="min-height: 32px; box-sizing: border-box; padding: 4px 12px; border-radius: 9999px; background: #DCEBE6; color: #2A716C; border: 1px solid rgba(42,113,108,0.3); display: inline-flex; align-items: center; gap: 4px; font-size: 13px; line-height: 18px; font-weight: 600">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>{{ r }}</span>
+        </sc-for>
+      </div>
+    </section>
+
+    <section style="border-radius: 20px; background: #FBF8F1; border: 1px solid #DDD7CA; padding: 16px; display: flex; flex-direction: column; gap: 4px">
+      <h2 style="margin: 0; padding-bottom: 4px; border-bottom: 1px solid #DDD7CA; font-family: 'Fraunces', Georgia, serif; font-size: 19px; line-height: 24px; font-weight: 600">What Basket bought (14 items)</h2>
+      <sc-for list="{{ items }}" as="it" hint-placeholder-count="14">
+        <div style="display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; font-size: 14px; line-height: 20px">
+          <span>{{ it.name }}</span>
+          <span style="font-variant-numeric: tabular-nums">{{ it.price }}</span>
+        </div>
+      </sc-for>
+      <div style="display: flex; justify-content: space-between; gap: 8px; padding: 8px 0 4px; margin-top: 4px; border-top: 1px solid #DDD7CA; font-size: 14px; line-height: 20px">
+        <span style="color: #4A5470">Delivery slot</span>
+        <span style="font-variant-numeric: tabular-nums">£4.00</span>
+      </div>
+    </section>
+
+    <section style="border-radius: 20px; background: #FBF8F1; border: 1px solid #DDD7CA; padding: 16px; display: flex; flex-direction: column; gap: 4px">
+      <h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-size: 19px; line-height: 24px; font-weight: 600">Payment</h2>
+      <div style="display: flex; align-items: center; justify-content: space-between; color: #4A5470">
+        <span style="font-size: 14px; line-height: 20px">Debit card ending 4417</span>
+        <span style="font-family: 'Figtree', sans-serif; font-variant-numeric: tabular-nums; font-size: 12px; line-height: 16px; font-weight: 500">Agent token</span>
+      </div>
+    </section>
+
+    <a href="#/Report" style="min-height: 48px; padding: 12px 24px; box-sizing: border-box; border-radius: 20px; background: #FBF8F1; color: #D13A25; border: 1px solid #D13A25; font-size: 15px; line-height: 20px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px; flex-shrink: 0">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"/></svg>
+      That wasn't right
+    </a>
+  </main>
+</div>
+</template>
+<template id="tpl-Report" data-title="Report – that wasn't right">
+<div style="width: 390px; height: 844px; display: flex; flex-direction: column; justify-content: flex-end; background: #8A8F9C; color: #14213D; font-family: 'Figtree', sans-serif; overflow: hidden; position: relative">
+
+  <sc-if value="{{ showForm }}" hint-placeholder-val="{{ true }}">
+    <main role="dialog" aria-modal="true" aria-label="What went wrong?" style="background: #FBF8F1; border-radius: 24px 24px 0 0; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+      <div style="width: 40px; height: 4px; border-radius: 9999px; background: #DDD7CA; margin: 0 auto"></div>
+      <div style="display: flex; align-items: center; justify-content: space-between">
+        <h1 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-size: 30px; line-height: 34px; font-weight: 600; letter-spacing: -0.8px">What went wrong?</h1>
+        <a href="#/PurchaseDetail" aria-label="Close" style="width: 44px; height: 44px; border-radius: 9999px; background: #E7E2D7; color: #14213D; display: inline-flex; align-items: center; justify-content: center">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </a>
+      </div>
+      <p style="margin: 0; font-size: 14px; line-height: 20px; color: #4A5470; font-variant-numeric: tabular-nums">Tesco · £32.10 · Fri 5 Dec, 09:14</p>
+
+      <fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 8px">
+        <legend style="padding: 0; margin-bottom: 8px; font-family: 'Figtree', sans-serif; font-size: 16px; line-height: 22px; font-weight: 600">1. Tell us what happened</legend>
+        <sc-for list="{{ reasons }}" as="o" hint-placeholder-count="4">
+          <label style="{{ o.style }}">
+            <input type="radio" name="reason" checked="{{ o.checked }}" onChange="{{ o.pick }}">
+            <span>{{ o.label }}</span>
+          </label>
+        </sc-for>
+      </fieldset>
+
+      <fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 8px">
+        <legend style="padding: 0; margin-bottom: 8px; font-family: 'Figtree', sans-serif; font-size: 16px; line-height: 22px; font-weight: 600">2. What would you like us to do?</legend>
+        <sc-for list="{{ actions }}" as="a" hint-placeholder-count="3">
+          <label style="min-height: 44px; box-sizing: border-box; padding: 10px 16px; border-radius: 12px; border: 1px solid #DDD7CA; display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px; cursor: pointer">
+            <input type="checkbox" checked="{{ a.checked }}" onChange="{{ a.toggle }}">
+            <span>{{ a.label }}</span>
+          </label>
+        </sc-for>
+      </fieldset>
+
+      <button type="button" onClick="{{ send }}" style="min-height: 48px; padding: 12px 24px; border: 0; border-radius: 9999px; background: #D13A25; color: #FBF8F1; font-family: 'Figtree', sans-serif; font-size: 15px; line-height: 20px; font-weight: 600; cursor: pointer">Send</button>
+    </main>
+  </sc-if>
+
+  <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+    <section style="background: #FBF8F1; border-radius: 24px 24px 0 0; padding: 24px; display: flex; flex-direction: column; gap: 24px">
+      <div style="width: 40px; height: 4px; border-radius: 9999px; background: #DDD7CA; margin: 0 auto"></div>
+      <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; padding: 16px 0">
+        <div style="width: 56px; height: 56px; border-radius: 9999px; background: #BFDDD6; color: #0F3B38; display: flex; align-items: center; justify-content: center">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+        </div>
+        <h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -0.2px">We're on it. We'll update you within 48 hours.</h2>
+        <sc-if value="{{ refund }}" hint-placeholder-val="{{ true }}">
+          <p style="margin: 0; font-size: 14px; line-height: 20px; color: #4A5470">We've started a refund request for £32.10 at Tesco.</p>
+        </sc-if>
+        <sc-if value="{{ paused }}" hint-placeholder-val="{{ false }}">
+          <p style="margin: 0; font-size: 14px; line-height: 20px; color: #4A5470">Basket is paused until you resume it.</p>
+        </sc-if>
+        <span style="padding: 6px 12px; border-radius: 9999px; background: #E7E2D7; font-family: 'Figtree', sans-serif; font-variant-numeric: tabular-nums; font-size: 12px; line-height: 16px; font-weight: 500">Case AP-2026-4819</span>
+      </div>
+      <sc-if value="{{ tighten }}" hint-placeholder-val="{{ false }}">
+        <a href="#/CheckRules" style="min-height: 48px; padding: 12px 24px; box-sizing: border-box; border-radius: 20px; background: #FBF8F1; color: #14213D; border: 1px solid #DDD7CA; font-size: 15px; line-height: 20px; font-weight: 600; display: flex; align-items: center; justify-content: center">Tighten Basket's rules</a>
+      </sc-if>
+      <a href="#/BasketActive" style="min-height: 48px; padding: 12px 24px; box-sizing: border-box; border-radius: 9999px; background: #D13A25; color: #FBF8F1; font-size: 15px; line-height: 20px; font-weight: 600; display: flex; align-items: center; justify-content: center">Back to Basket</a>
+    </section>
+  </sc-if>
+</div>
+</template>
+<template id="tpl-SetRules" data-title="Set Basket's rules">
+<div style="width: 390px; height: 844px; display: flex; flex-direction: column; background: #EEECE6; color: #14213D; font-family: 'Figtree', sans-serif; overflow: hidden; position: relative">
+
+  <header style="padding: 16px 16px 8px; display: flex; align-items: center; gap: 8px">
+    <a href="#/ChooseAgent" aria-label="Back to Choose an agent" style="width: 44px; height: 44px; border-radius: 9999px; background: #E7E2D7; color: #14213D; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    </a>
+    <h1 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-size: 30px; line-height: 34px; font-weight: 600; letter-spacing: -0.8px">Set Basket's rules</h1>
+  </header>
+
+  <main style="flex: 1; overflow-y: auto; padding: 8px 16px 32px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px">
+    <div style="display: flex; flex-direction: column; gap: 16px">
+      <p style="margin: 0; font-size: 16px; line-height: 24px; color: #4A5470">Write what Basket is allowed to spend, just as you'd tell a person.</p>
+
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <label for="rule-input" style="font-size: 13px; line-height: 18px; font-weight: 600">Your rule in plain English</label>
+        <textarea id="rule-input" rows="4" value="{{ rule }}" onChange="{{ onRule }}" placeholder="Tell us in your own words, e.g. £150 a month, Tesco only, ask me for anything over £40" style="width: 100%; box-sizing: border-box; padding: 16px; border-radius: 20px; background: #FBF8F1; border: 2px solid #14213D; font-family: 'Figtree', sans-serif; font-size: 16px; line-height: 24px; color: #14213D; resize: none"></textarea>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <span style="font-size: 13px; line-height: 18px; font-weight: 600; color: #4A5470">Tap to add</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <sc-for list="{{ chips }}" as="chip" hint-placeholder-count="4">
+            <button type="button" onClick="{{ chip.add }}" style="min-height: 40px; padding: 8px 14px; border-radius: 9999px; background: #E7E2D7; color: #14213D; border: 1px solid #DDD7CA; font-family: 'Figtree', sans-serif; font-size: 13px; line-height: 18px; font-weight: 600; cursor: pointer">{{ chip.label }}</button>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <p style="margin: 0; text-align: center; font-size: 14px; line-height: 20px; color: #4A5470">We'll show you exactly what we understood before anything is saved.</p>
+      <a href="#/CheckRules" style="min-height: 48px; padding: 12px 24px; box-sizing: border-box; border-radius: 9999px; background: #D13A25; color: #FBF8F1; font-size: 15px; line-height: 20px; font-weight: 600; display: flex; align-items: center; justify-content: center">Check my rules</a>
+    </div>
+  </main>
+</div>
+</template>
+<script>window.DC_SCREENS = {}; window.DC_START = 'Landing';</script>
 <script src="dc-lite.js"></script>
 <script>
+DC_SCREENS['BasketActive'] = (function () {
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    return {
+      showBanner: !s.dismissed,
+      dismiss: () => this.setState({ dismissed: true }),
+      pausedAria: s.paused ? 'true' : 'false',
+      togglePause: () => this.setState({ paused: !s.paused }),
+      switchStyle: 'width: 48px; height: 28px; box-sizing: border-box; border: 0; border-radius: 9999px; padding: 2px; display: flex; align-items: center; cursor: pointer; ' + (s.paused ? 'background: #D13A25; justify-content: flex-end;' : 'background: #C9C3B6; justify-content: flex-start;')
+    };
+  }
+}
+return Component;
+})();
+DC_SCREENS['CheckRules'] = (function () {
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const picked = s.picked || {};
+    const base = 'min-height: 36px; padding: 6px 12px; border-radius: 9999px; border: 1px solid #E3A248; font-family: Figtree, sans-serif; font-size: 13px; line-height: 18px; font-weight: 600; cursor: pointer; ';
+    const labels = ['Alcohol', 'Non-food items', 'Orders over £100'];
+    const rules = [
+      ['Shop at', 'Tesco'],
+      ['Monthly limit', '£150.00'],
+      ['Per order', 'up to £100.00'],
+      ['Ask me first', 'over £40.00'],
+      ['How often', 'up to 1 order a week']
+    ];
+    const chosen = labels.filter((l) => picked[l]);
+    return {
+      showQuestion: !s.skipped,
+      skip: () => this.setState({ skipped: true }),
+      blocks: labels.map((label) => ({
+        label: label,
+        pressed: picked[label] ? 'true' : 'false',
+        style: base + (picked[label] ? 'background: #14213D; color: #FBF8F1;' : 'background: #FBF8F1; color: #4C2700;'),
+        toggle: () => this.setState({ picked: Object.assign({}, picked, { [label]: !picked[label] }) })
+      })),
+      rules: rules.map((r, i) => ({
+        label: r[0],
+        value: r[1],
+        aria: 'Edit ' + r[0],
+        rowStyle: 'padding: 12px 0; display: flex; align-items: center; justify-content: space-between; gap: 8px;' + (i > 0 ? ' border-top: 1px solid #DDD7CA;' : '')
+      })),
+      hasBlocked: chosen.length > 0,
+      blockedText: chosen.join(', ')
+    };
+  }
+}
+return Component;
+})();
+DC_SCREENS['ChooseAgent'] = (function () {
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    return {
+      sheetOpen: s.sheetOpen !== false,
+      openSheet: () => this.setState({ sheetOpen: true }),
+      closeSheet: () => this.setState({ sheetOpen: false })
+    };
+  }
+}
+return Component;
+})();
+DC_SCREENS['DividerControl'] = (function () {
 class Component extends DCLogic {
   renderVals() {
     return {};
   }
 }
-window.Component = Component;
+return Component;
+})();
+DC_SCREENS['DividerJobs'] = (function () {
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+return Component;
+})();
+DC_SCREENS['DividerSetup'] = (function () {
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+return Component;
+})();
+DC_SCREENS['GiveJob'] = (function () {
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const job = s.job || 'meal';
+    const people = s.people || 3;
+    const day = s.day || 'Sat 13 Dec';
+    const avoid = s.avoid || {};
+    const freq = s.freq || 'Every week';
+    const off = s.off || {};
+    const card = 'min-height: 128px; box-sizing: border-box; text-align: left; padding: 16px; border-radius: 20px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; cursor: pointer; font-family: Figtree, sans-serif; color: #14213D; ';
+    const cardOn = card + 'background: #DFE7F0; border: 2px solid #14213D;';
+    const cardOff = card + 'background: #FBF8F1; border: 1px solid #DDD7CA;';
+    const chip = 'min-height: 40px; padding: 8px 14px; border-radius: 9999px; font-family: Figtree, sans-serif; font-size: 13px; line-height: 18px; font-weight: 600; cursor: pointer; ';
+    const chipOn = chip + 'background: #14213D; color: #FBF8F1; border: 1px solid #14213D;';
+    const chipOff = chip + 'background: #E7E2D7; color: #14213D; border: 1px solid #DDD7CA;';
+    const usualNames = ['Semi-Skimmed Milk 2L', 'Wholemeal Farmhouse Loaf', 'Free Range Eggs (12)', 'Fairtrade Bananas (5 pack)', 'Greek Style Yogurt 500g', 'Rolled Oats 1kg'];
+    return {
+      isMeal: job === 'meal',
+      isUsuals: job === 'usuals',
+      mealChecked: job === 'meal' ? 'true' : 'false',
+      usualsChecked: job === 'usuals' ? 'true' : 'false',
+      mealCard: job === 'meal' ? cardOn : cardOff,
+      usualsCard: job === 'usuals' ? cardOn : cardOff,
+      pickMeal: () => this.setState({ job: 'meal' }),
+      pickUsuals: () => this.setState({ job: 'usuals' }),
+      occasion: s.occasion !== undefined ? s.occasion : 'Dinner for 3 on Saturday',
+      onOccasion: (e) => this.setState({ occasion: e.target.value }),
+      people: people,
+      fewer: () => this.setState({ people: Math.max(1, people - 1) }),
+      more: () => this.setState({ people: Math.min(12, people + 1) }),
+      days: ['Fri 12 Dec', 'Sat 13 Dec', 'Sun 14 Dec'].map((d) => ({
+        label: d, pressed: d === day ? 'true' : 'false', style: d === day ? chipOn : chipOff,
+        pick: () => this.setState({ day: d })
+      })),
+      diets: ['No nuts', 'Vegetarian', 'Dairy-free', 'No alcohol'].map((d) => ({
+        label: d, pressed: avoid[d] ? 'true' : 'false', style: avoid[d] ? chipOn : chipOff,
+        pick: () => this.setState({ avoid: Object.assign({}, avoid, { [d]: !avoid[d] }) })
+      })),
+      usuals: usualNames.map((n) => ({
+        name: n, checked: !off[n],
+        toggle: () => this.setState({ off: Object.assign({}, off, { [n]: !off[n] }) })
+      })),
+      freqs: ['Every week', 'Every 2 weeks'].map((f) => ({
+        label: f, pressed: f === freq ? 'true' : 'false', style: f === freq ? chipOn : chipOff,
+        pick: () => this.setState({ freq: f })
+      }))
+    };
+  }
+}
+return Component;
+})();
+DC_SCREENS['GiveJobUsuals'] = (function () {
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const job = s.job || 'usuals';
+    const people = s.people || 3;
+    const day = s.day || 'Sat 13 Dec';
+    const avoid = s.avoid || {};
+    const freq = s.freq || 'Every week';
+    const off = s.off || {};
+    const card = 'min-height: 128px; box-sizing: border-box; text-align: left; padding: 16px; border-radius: 20px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; cursor: pointer; font-family: Figtree, sans-serif; color: #14213D; ';
+    const cardOn = card + 'background: #DFE7F0; border: 2px solid #14213D;';
+    const cardOff = card + 'background: #FBF8F1; border: 1px solid #DDD7CA;';
+    const chip = 'min-height: 40px; padding: 8px 14px; border-radius: 9999px; font-family: Figtree, sans-serif; font-size: 13px; line-height: 18px; font-weight: 600; cursor: pointer; ';
+    const chipOn = chip + 'background: #14213D; color: #FBF8F1; border: 1px solid #14213D;';
+    const chipOff = chip + 'background: #E7E2D7; color: #14213D; border: 1px solid #DDD7CA;';
+    const usualNames = ['Semi-Skimmed Milk 2L', 'Wholemeal Farmhouse Loaf', 'Free Range Eggs (12)', 'Fairtrade Bananas (5 pack)', 'Greek Style Yogurt 500g', 'Rolled Oats 1kg'];
+    return {
+      isMeal: job === 'meal',
+      isUsuals: job === 'usuals',
+      mealChecked: job === 'meal' ? 'true' : 'false',
+      usualsChecked: job === 'usuals' ? 'true' : 'false',
+      mealCard: job === 'meal' ? cardOn : cardOff,
+      usualsCard: job === 'usuals' ? cardOn : cardOff,
+      pickMeal: () => this.setState({ job: 'meal' }),
+      pickUsuals: () => this.setState({ job: 'usuals' }),
+      occasion: s.occasion !== undefined ? s.occasion : 'Dinner for 3 on Saturday',
+      onOccasion: (e) => this.setState({ occasion: e.target.value }),
+      people: people,
+      fewer: () => this.setState({ people: Math.max(1, people - 1) }),
+      more: () => this.setState({ people: Math.min(12, people + 1) }),
+      days: ['Fri 12 Dec', 'Sat 13 Dec', 'Sun 14 Dec'].map((d) => ({
+        label: d, pressed: d === day ? 'true' : 'false', style: d === day ? chipOn : chipOff,
+        pick: () => this.setState({ day: d })
+      })),
+      diets: ['No nuts', 'Vegetarian', 'Dairy-free', 'No alcohol'].map((d) => ({
+        label: d, pressed: avoid[d] ? 'true' : 'false', style: avoid[d] ? chipOn : chipOff,
+        pick: () => this.setState({ avoid: Object.assign({}, avoid, { [d]: !avoid[d] }) })
+      })),
+      usuals: usualNames.map((n) => ({
+        name: n, checked: !off[n],
+        toggle: () => this.setState({ off: Object.assign({}, off, { [n]: !off[n] }) })
+      })),
+      freqs: ['Every week', 'Every 2 weeks'].map((f) => ({
+        label: f, pressed: f === freq ? 'true' : 'false', style: f === freq ? chipOn : chipOff,
+        pick: () => this.setState({ freq: f })
+      }))
+    };
+  }
+}
+return Component;
+})();
+DC_SCREENS['Landing'] = (function () {
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+return Component;
+})();
+DC_SCREENS['Main'] = (function () {
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    return {
+      showInfo: !!s.showInfo,
+      toggleInfo: () => this.setState({ showInfo: !s.showInfo })
+    };
+  }
+}
+return Component;
+})();
+DC_SCREENS['PurchaseDetail'] = (function () {
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      reasons: ['Tesco', 'Under £40', 'Within monthly limit'],
+      items: [
+        { name: '1× Semi-Skimmed Milk 2L', price: '£1.65' },
+        { name: '1× Wholemeal Farmhouse Loaf', price: '£1.40' },
+        { name: '1× Free Range Eggs (12)', price: '£3.15' },
+        { name: '1× Salted Butter 250g', price: '£2.15' },
+        { name: '1× Mature Cheddar 350g', price: '£3.00' },
+        { name: '1× Fairtrade Bananas (5 pack)', price: '£1.10' },
+        { name: '1× Gala Apples (6 pack)', price: '£1.80' },
+        { name: '1× Baby Spinach 200g', price: '£1.50' },
+        { name: '1× Cherry Tomatoes 250g', price: '£1.25' },
+        { name: '1× Penne Pasta 500g', price: '£1.35' },
+        { name: '2× Chopped Tomatoes 400g', price: '£1.50' },
+        { name: '1× Chicken Thighs 600g', price: '£4.25' },
+        { name: '1× Greek Style Yogurt 500g', price: '£1.95' },
+        { name: '1× Rolled Oats 1kg', price: '£2.05' }
+      ]
+    };
+  }
+}
+return Component;
+})();
+DC_SCREENS['Report'] = (function () {
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const reason = s.reason || 'wrong-items';
+    const acts = s.acts || { refund: true, pause: false, tighten: false };
+    const reasonDefs = [
+      ['wrong-items', 'Wrong items'],
+      ['too-much', 'Too much of something'],
+      ['didnt-want', "I didn't want this order"],
+      ['unrecognised', "I don't recognise this"]
+    ];
+    const actDefs = [['refund', 'Ask for a refund'], ['pause', 'Pause Basket'], ['tighten', "Tighten Basket's rules"]];
+    const rowBase = 'min-height: 44px; box-sizing: border-box; padding: 10px 16px; border-radius: 12px; display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px; cursor: pointer; ';
+    return {
+      showForm: !s.sent,
+      sent: !!s.sent,
+      reasons: reasonDefs.map((r) => ({
+        label: r[1],
+        checked: reason === r[0],
+        style: rowBase + (reason === r[0] ? 'border: 1px solid #14213D; background: #DFE7F0;' : 'border: 1px solid #DDD7CA; background: #FBF8F1;'),
+        pick: () => this.setState({ reason: r[0] })
+      })),
+      actions: actDefs.map((a) => ({
+        label: a[1],
+        checked: !!acts[a[0]],
+        toggle: () => this.setState({ acts: Object.assign({}, acts, { [a[0]]: !acts[a[0]] }) })
+      })),
+      send: () => this.setState({ sent: true }),
+      refund: !!acts.refund,
+      paused: !!acts.pause,
+      tighten: !!acts.tighten
+    };
+  }
+}
+return Component;
+})();
+DC_SCREENS['SetRules'] = (function () {
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const rule = s.rule !== undefined ? s.rule : '£150 a month for groceries at Tesco, ask me for anything over £40, nothing silly';
+    const labels = ['£150 a month', 'Tesco only', 'Ask me over £40', 'Max 1 order a week'];
+    return {
+      rule: rule,
+      onRule: (e) => this.setState({ rule: e.target.value }),
+      chips: labels.map((label) => ({
+        label: label,
+        add: () => {
+          if (rule.indexOf(label) === -1) this.setState({ rule: rule ? rule + ', ' + label : label });
+        }
+      }))
+    };
+  }
+}
+return Component;
+})();
 </script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-/* Page around the phone screen. Change --page-bg to recolour every page. */
+/* Page around the phone screen. Change --page-bg to recolour the page. */
 :root { --page-bg: #ECECEE; --phone-body: #1C1D21; --phone-edge: #44464D; }
 html, body { margin: 0; min-height: 100%; background: var(--page-bg); }
 .dc-stage { min-height: 100vh; display: flex; align-items: center; justify-content: center; }
