@@ -158,12 +158,18 @@
   function fit() {
     var frame = document.getElementById('dc-frame');
     if (!frame) return;
+    var screen = frame.parentNode, box = screen.parentNode;
     var w = 390, h = 844;
-    var s = Math.min(window.innerWidth / w, window.innerHeight / h, 1);
+    var cs = window.getComputedStyle(box);
+    var pad = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+    var padV = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+    var margin = pad ? 48 : 0;
+    var s = Math.min((window.innerWidth - pad - margin) / w, (window.innerHeight - padV - margin) / h, 1);
     frame.style.transform = 'scale(' + s + ')';
-    frame.parentNode.style.width = (w * s) + 'px';
-    frame.parentNode.style.height = (h * s) + 'px';
+    screen.style.width = (w * s) + 'px';
+    screen.style.height = (h * s) + 'px';
   }
+
   window.addEventListener('resize', fit);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
 })();

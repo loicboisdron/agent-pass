@@ -1,6 +1,28 @@
 /* Page around the phone screen. Change --page-bg to recolour every page. */
-:root { --page-bg: #ECECEE; }
+:root { --page-bg: #ECECEE; --phone-body: #1C1D21; --phone-edge: #44464D; }
 html, body { margin: 0; min-height: 100%; background: var(--page-bg); }
 .dc-stage { min-height: 100vh; display: flex; align-items: center; justify-content: center; }
-.dc-box { overflow: hidden; box-shadow: 0 2px 12px rgba(15, 22, 38, 0.12); }
+.dc-screen { position: relative; overflow: hidden; }
 #dc-frame { width: 390px; height: 844px; transform-origin: 0 0; }
+
+/* Phone frame: shown on laptops and desktops, hidden on real phones */
+@media (min-width: 700px) and (min-height: 640px) {
+  .dc-stage { padding: 24px 0; box-sizing: border-box; }
+  .dc-box {
+    position: relative; padding: 12px; border-radius: 64px;
+    background: var(--phone-body);
+    box-shadow: 0 0 0 2px var(--phone-edge), 0 24px 60px rgba(15, 22, 38, 0.25);
+  }
+  .dc-screen { border-radius: 52px; }
+  .dc-camera {
+    position: absolute; top: 24px; left: 50%; width: 12px; height: 12px; margin-left: -6px;
+    border-radius: 50%; background: #0A0A0C; box-shadow: inset 0 0 0 2px #26272C; z-index: 2; pointer-events: none;
+  }
+  .dc-btn { position: absolute; width: 4px; border-radius: 2px; background: var(--phone-edge); }
+  .dc-btn-l1 { left: -5px; top: 150px; height: 56px; }
+  .dc-btn-l2 { left: -5px; top: 220px; height: 56px; }
+  .dc-btn-r { right: -5px; top: 190px; height: 88px; }
+}
+@media not all and (min-width: 700px) and (min-height: 640px) {
+  .dc-camera, .dc-btn { display: none; }
+}
